@@ -1,7 +1,7 @@
 // Wygenerowane przez fetch_bonds.py - nie edytuj ręcznie
 window.BOND_DATA = {
   "source": "https://www.obligacjeskarbowe.pl",
-  "fetchedAt": "2026-12-01T23:27:33+00:00",
+  "fetchedAt": "2026-12-04T05:42:56+00:00",
   "bonds": {
     "OTS": {
       "code": "OTS",
@@ -15,7 +15,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     },
     "ROR": {
       "code": "ROR",
@@ -29,7 +30,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     },
     "DOR": {
       "code": "DOR",
@@ -43,7 +45,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     },
     "TOS": {
       "code": "TOS",
@@ -57,7 +60,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     },
     "COI": {
       "code": "COI",
@@ -71,7 +75,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     },
     "ROS": {
       "code": "ROS",
@@ -85,7 +90,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     },
     "EDO": {
       "code": "EDO",
@@ -99,7 +105,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     },
     "ROD": {
       "code": "ROD",
@@ -113,8 +120,18 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01"
+      "periodFrom": "2026-12-01",
+      "stale": true
     }
   },
-  "problems": []
+  "problems": [
+    "OTS: brak linku na stronie głównej",
+    "ROR: brak linku na stronie głównej",
+    "DOR: brak linku na stronie głównej",
+    "TOS: brak linku na stronie głównej",
+    "COI: brak linku na stronie głównej",
+    "ROS: brak linku na stronie głównej",
+    "EDO: brak linku na stronie głównej",
+    "ROD: brak linku na stronie głównej"
+  ]
 };
