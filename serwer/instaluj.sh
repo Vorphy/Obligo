@@ -20,7 +20,12 @@ R=/var/lib/obligo/repo; W=/var/www/obligo
 cd $R
 git fetch -q --depth 1 origin main && git reset -q --hard origin/main
 python3 -c "import json; assert json.load(open('data.json'))['bonds']"   # uszkodzonych danych nie publikujemy
-for f in index.html engine.js data.js data.json; do
+# Numer wersji (skrót treści) w adresach skryptów: po zmianie pliku przeglądarka musi pobrać nowy, zamiast brać z pamięci.
+for f in engine.js data.js; do
+  sed -i "s#src=\"$f\"#src=\"$f?v=$(sha256sum $f | cut -c1-10)\"#" index.html
+  grep -q "src=\"$f?v=" index.html || { echo "BŁĄD: w index.html nie ma skryptu $f"; exit 1; }
+done
+for f in engine.js data.js data.json index.html; do   # index.html na końcu: wskazuje na pliki, które już są
   [ -s $f ] || { echo "BŁĄD: brak $f"; exit 1; }
   cmp -s $f $W/$f || { install -m 644 $f $W/.$f.nowy && mv -f $W/.$f.nowy $W/$f; echo "zaktualizowano $f ($(git rev-parse --short HEAD))"; }
 done
