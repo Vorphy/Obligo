@@ -15,7 +15,9 @@ Parametry można podać w adresie, np.:
 
 ## Strona
 
-**https://vorphy.github.io/Obligo/** (GitHub Pages, aktualizowana automatycznie)
+**https://obligo.aitypuje.pl** (własny serwer, aktualizowana automatycznie w ciągu 15 minut od zmiany na `main`)
+
+Zapas: https://vorphy.github.io/Obligo/ (GitHub Pages)
 
 Kopia na claude.ai, aktualizowana ręcznie:
 
@@ -32,7 +34,7 @@ Jeśli oferta się zmieniła (nowe serie, oprocentowanie, marże, opłaty), comm
 błędem i GitHub wysyła maila. Ręczne uruchomienie: zakładka **Actions**, potem **Aktualizacja oferty obligacji**, potem **Run workflow**.
 
 Po zmianie oferty workflow sam publikuje stronę na GitHub Pages (`.github/workflows/pages.yml`).
-Strona jest też publikowana po każdym pushu na `main`.
+Strona jest też publikowana po każdym pushu na `main`. Serwer pobiera repozytorium sam co 15 minut (`serwer/instaluj.sh`).
 
 Po aktualizacji: `git pull`, żeby mieć świeże dane lokalnie.
 
