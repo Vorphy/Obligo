@@ -63,8 +63,8 @@ def iso(d: str | None) -> str | None:
 
 
 def parse_bond(code: str, url: str, txt: str) -> dict:
-    series = find(r"Seria:\s*([A-Z]{3}\d{4})", txt)
-    first_rate = num(find(r"Oprocentowanie:\s*(\d+,\d+)\s*%", txt))
+    series = find(r"Seria:?\s*([A-Z]{3}\d{4})", txt)
+    first_rate = num(find(r"Oprocentowanie:?\s*(\d+,\d+)\s*%", txt))
     margin = num(find(r"NBP\s*\+\s*(\d+,\d+)\s*%", txt) or find(r"marża\s*(\d+,\d+)\s*%", txt))
     price = num(find(r"Cena sprzedaży jednej obligacji:\s*(\d+,\d+)", txt))
     swap = num(find(r"Cena zamiany jednej obligacji:\s*(\d+,\d+)", txt))
@@ -94,12 +94,30 @@ def parse_bond(code: str, url: str, txt: str) -> dict:
     }
 
 
+def check_dor_margin(bonds: dict, previous: dict) -> str | None:
+    """Od 12.2026 strona DOR nie podaje marży (jest tylko w liście emisyjnym). Używamy ostatniej znanej, ale
+    sprawdzamy ją: stopa NBP = oprocentowanie ROR - marża ROR, więc marża DOR = oprocentowanie DOR - stopa NBP.
+    Zwraca opis problemu, gdy wartości się nie zgadzają albo nie ma z czym porównać."""
+    dor, ror, old = bonds.get("DOR"), bonds.get("ROR"), previous.get("DOR", {}).get("margin")
+    if not dor or dor.get("stale") or dor["margin"] is not None:
+        return None
+    dor["margin"], dor["marginFromSite"] = old, False
+    if not ror or ror.get("stale") or None in (old, dor["firstRate"], ror["firstRate"], ror["margin"]):
+        return "DOR: marży nie ma na stronie i nie da się jej sprawdzić"
+    computed = round(dor["firstRate"] - (ror["firstRate"] - ror["margin"]), 2)
+    if computed != round(old, 2):
+        return f"DOR: marża do sprawdzenia w liście emisyjnym (ostatnia znana {old}%, z bieżących stawek wychodzi {computed}%)"
+    return None
+
+
 def main() -> int:
     print("Pobieram listę ofert...")
     home = get(BASE + "/")
     links = {}
-    for path, code in re.findall(r'href="(/oferta-obligacji/[^"]+/([a-z]{3})\d{4}/)\s*"', home):
-        links.setdefault(code.upper(), BASE + path)
+    # Od 12.2026 adresy bez numeru serii, np. /oferta/obligacje-10-letnie-edo. Część linków na stronie ma
+    # błędny początek ("/www.obligacjeskarbowe.pl/oferta/..."), dlatego bierzemy tylko końcówkę.
+    for slug, code in re.findall(r'href="[^"]*/oferta/(obligacje-[a-z0-9-]+-([a-z]{3}))/?\s*"', home):
+        links.setdefault(code.upper(), f"{BASE}/oferta/{slug}")
 
     previous = {}
     if (HERE / "data.json").exists():
@@ -124,12 +142,17 @@ def main() -> int:
             if code in previous:
                 bonds[code] = previous[code] | {"stale": True}
             continue
-        missing = [k for k in ("series", "firstRate", "margin") if b[k] is None]
+        missing = [k for k in ("series", "firstRate", "margin", "saleTo") if b[k] is None
+                   and (code, k) != ("DOR", "margin")]   # osobno: check_dor_margin
         if missing:
             problems.append(f"{code}: nie odczytano {', '.join(missing)}")
             if code in previous:
                 b = {k: (v if v is not None else previous[code].get(k)) for k, v in b.items()}
         bonds[code] = b
+
+    problem = check_dor_margin(bonds, previous)
+    if problem:
+        problems.append(problem)
 
     data = {
         "source": BASE,
@@ -151,7 +174,10 @@ def main() -> int:
                   f"zamiana {b['swapPrice']} | opłata {b['fee']} zł")
     if problems:
         print("\nUWAGA:", *problems, sep="\n  ")
-    return 1 if len(bonds) < len(ORDER) else 0
+    # Błąd (GitHub wysyła maila i nic nie publikuje), gdy brakuje obligacji albo nie udało się pobrać żadnej:
+    # to zwykle znaczy, że zmieniła się budowa strony. Pojedyncze problemy tylko pokazujemy na stronie.
+    nothing_fresh = all(b.get("stale") for b in bonds.values())
+    return 1 if len(bonds) < len(ORDER) or nothing_fresh else 0
 
 
 if __name__ == "__main__":
