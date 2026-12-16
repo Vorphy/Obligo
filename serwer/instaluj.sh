@@ -71,8 +71,9 @@ server {
     gzip on;
     gzip_types text/css application/javascript application/json;
 
-    # Przeglądarka pyta przy każdym wejściu, czy plik się zmienił: nowa oferta jest widoczna od razu.
-    add_header Cache-Control "no-cache" always;
+    # Przeglądarka pyta przy każdym wejściu, czy plik się zmienił: nowa oferta jest widoczna od razu. "private" jest
+    # potrzebne, bo bez niego Cloudflare zapamiętuje pliki .js i zamienia nagłówek na 4 godziny.
+    add_header Cache-Control "private, no-cache" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
