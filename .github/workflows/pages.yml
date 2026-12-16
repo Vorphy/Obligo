@@ -1,14 +1,14 @@
-name: Publikacja strony (GitHub Pages)
+name: Przekierowanie ze starego adresu (GitHub Pages)
 
-# Wdraża kalkulator na GitHub Pages:
-#  - po każdym pushu na main (zmiany w kodzie),
-#  - na wywołanie z workflow "Aktualizacja oferty obligacji" (nowe dane),
-#  - ręcznie: zakładka Actions -> Run workflow.
+# Stary adres https://vorphy.github.io/Obligo/ tylko przekierowuje na https://obligo.aitypuje.pl (własny serwer,
+# serwer/instaluj.sh). Publikujemy go więc tylko po zmianie strony przekierowania albo ręcznie (Actions -> Run workflow).
 on:
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/pages.yml"
+      - "serwer/przekierowanie.html"
   workflow_dispatch:
-  workflow_call:
 
 permissions:
   contents: read
@@ -27,13 +27,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main # przy wywołaniu po aktualizacji danych - weź najnowszy commit
 
-      - name: Przygotuj pliki strony
+      - name: Przygotuj stronę przekierowania
         run: |
           mkdir _site
-          cp index.html engine.js data.js data.json _site/
+          cp serwer/przekierowanie.html _site/index.html
+          cp serwer/przekierowanie.html _site/404.html   # także dawne adresy plików
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

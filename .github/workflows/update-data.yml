@@ -22,8 +22,6 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    outputs:
-      changed: ${{ steps.diff.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -60,13 +58,4 @@ jobs:
           git commit -m "Aktualizacja oferty obligacji: $SERIES"
           git push
 
-  # commit zrobiony przez Actions nie uruchamia innych workflowów,
-  # więc publikację strony wywołujemy tu jawnie
-  pages:
-    needs: update
-    if: needs.update.outputs.changed == 'true'
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml
+  # Publikacją zajmuje się serwer: co 15 min pobiera repozytorium (serwer/instaluj.sh).
