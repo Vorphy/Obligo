@@ -1,12 +1,12 @@
 // Wygenerowane przez fetch_bonds.py - nie edytuj ręcznie
 window.BOND_DATA = {
   "source": "https://www.obligacjeskarbowe.pl",
-  "fetchedAt": "2026-12-04T05:42:56+00:00",
+  "fetchedAt": "2026-12-16T18:34:04+00:00",
   "bonds": {
     "OTS": {
       "code": "OTS",
       "series": "OTS0327",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-3-miesieczne-ots/ots0327/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-3-miesieczne-ots",
       "firstRate": 2.0,
       "margin": 0.0,
       "price": 100.0,
@@ -15,13 +15,12 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01",
-      "stale": true
+      "periodFrom": "2026-12-01"
     },
     "ROR": {
       "code": "ROR",
       "series": "ROR1227",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-roczne-ror/ror1227/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-1-roczne-ror",
       "firstRate": 4.0,
       "margin": 0.0,
       "price": 100.0,
@@ -30,13 +29,12 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01",
-      "stale": true
+      "periodFrom": "2026-12-01"
     },
     "DOR": {
       "code": "DOR",
       "series": "DOR1228",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-2-letnie-dor/dor1228/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-2-letnie-dor",
       "firstRate": 4.15,
       "margin": 0.15,
       "price": 100.0,
@@ -46,12 +44,12 @@ window.BOND_DATA = {
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
       "periodFrom": "2026-12-01",
-      "stale": true
+      "marginFromSite": false
     },
     "TOS": {
       "code": "TOS",
       "series": "TOS1229",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-3-letnie-tos/tos1229/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-3-letnie-tos",
       "firstRate": 4.4,
       "margin": 0.0,
       "price": 100.0,
@@ -59,14 +57,13 @@ window.BOND_DATA = {
       "fee": 1.0,
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
-      "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01",
-      "stale": true
+      "saleTo": "2026-12-30",
+      "periodFrom": "2026-12-01"
     },
     "COI": {
       "code": "COI",
       "series": "COI1230",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-4-letnie-coi/coi1230/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-4-letnie-coi",
       "firstRate": 4.75,
       "margin": 1.5,
       "price": 100.0,
@@ -75,13 +72,12 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01",
-      "stale": true
+      "periodFrom": "2026-12-01"
     },
     "ROS": {
       "code": "ROS",
       "series": "ROS1232",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-6-letnie-ros/ros1232/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-6-letnie-ros",
       "firstRate": 5.0,
       "margin": 2.0,
       "price": 100.0,
@@ -90,13 +86,12 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01",
-      "stale": true
+      "periodFrom": "2026-12-01"
     },
     "EDO": {
       "code": "EDO",
       "series": "EDO1236",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-10-letnie-edo/edo1236/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo",
       "firstRate": 5.35,
       "margin": 2.0,
       "price": 100.0,
@@ -105,13 +100,12 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01",
-      "stale": true
+      "periodFrom": "2026-12-01"
     },
     "ROD": {
       "code": "ROD",
       "series": "ROD1238",
-      "url": "https://www.obligacjeskarbowe.pl/oferta-obligacji/obligacje-12-letnie-rod/rod1238/",
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-12-letnie-rod",
       "firstRate": 5.6,
       "margin": 2.5,
       "price": 100.0,
@@ -120,18 +114,8 @@ window.BOND_DATA = {
       "feeFromSite": true,
       "saleFrom": "2026-12-01",
       "saleTo": "2026-12-31",
-      "periodFrom": "2026-12-01",
-      "stale": true
+      "periodFrom": "2026-12-01"
     }
   },
-  "problems": [
-    "OTS: brak linku na stronie głównej",
-    "ROR: brak linku na stronie głównej",
-    "DOR: brak linku na stronie głównej",
-    "TOS: brak linku na stronie głównej",
-    "COI: brak linku na stronie głównej",
-    "ROS: brak linku na stronie głównej",
-    "EDO: brak linku na stronie głównej",
-    "ROD: brak linku na stronie głównej"
-  ]
+  "problems": []
 };
